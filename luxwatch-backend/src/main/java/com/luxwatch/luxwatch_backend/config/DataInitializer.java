@@ -31,7 +31,8 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
-        if (!userRepository.existsByEmail(adminEmail)) {
+        List<User> existingAdmins = userRepository.findByRole(User.Role.ADMIN);
+        if (existingAdmins.isEmpty()) {
             User admin = new User();
             admin.setFullName("System Administrator");
             admin.setEmail(adminEmail);
@@ -42,6 +43,16 @@ public class DataInitializer implements CommandLineRunner {
             admin.setAddress("LuxWatch Head Office");
             userRepository.save(admin);
             System.out.println("Default Single Admin Created Successfully...");
+        } else {
+            User admin = existingAdmins.get(0);
+            if (!admin.getEmail().equalsIgnoreCase(adminEmail) && !userRepository.existsByEmail(adminEmail)) {
+                admin.setEmail(adminEmail);
+            }
+            admin.setPassword(passwordEncoder.encode(adminPassword));
+            admin.setStatus(User.Status.APPROVED);
+            admin.setIsBlocked(false);
+            userRepository.save(admin);
+            System.out.println("Single Admin synced with configured credentials...");
         }
 
         if (brandRepository.count() == 0) {
