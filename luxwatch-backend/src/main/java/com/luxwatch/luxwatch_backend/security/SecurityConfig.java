@@ -56,7 +56,16 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/api-docs/**",
                                 "/api/auth/**",
-                                "/uploads/**"
+                                "/uploads/**",
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/favicon.ico"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/home", "/men", "/women", "/catalog", "/product/**",
+                                "/cart", "/orders", "/auth", "/login", "/register",
+                                "/profile", "/vendor", "/admin"
                         ).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/brands/**", "/api/categories/**", "/api/reviews/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
