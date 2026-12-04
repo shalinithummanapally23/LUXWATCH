@@ -1,0 +1,29 @@
+# Dependencies & Builds
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+target/
+**/target/
+${project.build.directory}/
+**/${project.build.directory}/
+
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# Uploads & Logs
+uploads/
+**/uploads/
+*.log
+npm-debug.log*
+
+# IDEs & OS
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
